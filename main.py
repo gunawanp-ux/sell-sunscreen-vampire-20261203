@@ -10,11 +10,12 @@ import os
 LINE = "Sun's out, fangs out \u2014 one dab of SPF 50 and you can finally join brunch instead of watching it through a window."
 
 MAX_CHARS = 199
+MIN_CHARS = 1
 
 
 def main():
     line = LINE.strip()
-    assert line, "entry must not be blank"
+    assert len(line) >= MIN_CHARS, "entry must be at least 1 character"
     assert "\n" not in line, "entry must be a single line"
     assert len(line) <= MAX_CHARS, (
         f"entry is {len(line)} characters, over the {MAX_CHARS} limit"
